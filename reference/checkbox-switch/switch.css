@@ -1,0 +1,111 @@
+/*
+ * DrawingsUI 参考样式 · 开关
+ *
+ * 来源：Drawings 站点 src/features/renderer/styles/renderer.scss 中的 .renderer-switch。
+ * 当前用于：结构分层「逐层显示」开关。
+ *
+ * 结构：label.renderer-switch 内放一个视觉隐藏的原生 checkbox（role=switch）、
+ *       一个轨道节点和一个滑块节点；轨道与滑块只负责视觉。
+ *
+ * 说明：
+ * - 类名沿用站点实现，后续迁入 UI 库时按 Dw 组件命名迁移；
+ * - 变量保留站点 token 名并附带当前值的 fallback，可单独打开 preview.html 查看；
+ * - 滑块右移距离按当前 40px 轨道 / 12px 滑块 / 2px 间距计算为 20px；
+ * - 站点通过全局 border-box 计算尺寸，这里给组件元素补上 box-sizing，保证独立使用时尺寸一致。
+ */
+
+.renderer-switch {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-base, 10px);
+  min-width: 0;
+  color: var(--font-color-primary, #ffffff);
+  font-size: var(--font-size-xsmall, 12px);
+  cursor: pointer;
+  user-select: none;
+}
+
+.renderer-switch.is-disabled {
+  cursor: not-allowed;
+}
+
+.renderer-switch__input {
+  position: absolute;
+  box-sizing: border-box;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.renderer-switch__track {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: var(--renderer-switch-width, 40px);
+  height: var(--renderer-switch-height, 20px);
+  border: 2px solid #000;
+  border-radius: 0;
+  background-color: var(--background-color-secondary, #1f1f1f);
+  box-shadow:
+    inset 2px 2px 0 rgb(0 0 0 / 30%),
+    inset -2px -2px 0 rgb(255 255 255 / 7%);
+  transition: background-color var(--transition-time-fast, 0.1s) ease;
+}
+
+.renderer-switch__thumb {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  box-sizing: border-box;
+  width: var(--renderer-switch-thumb-size, 12px);
+  height: var(--renderer-switch-thumb-size, 12px);
+  border: 2px solid #000;
+  border-radius: 0;
+  background: linear-gradient(180deg, #9a9a9a 0%, #6f6f6f 100%);
+  box-shadow:
+    inset 2px 2px 0 rgb(255 255 255 / 40%),
+    inset -2px -2px 0 rgb(0 0 0 / 35%);
+  transition: transform var(--transition-time-fast, 0.1s) ease;
+}
+
+.renderer-switch__input:checked + .renderer-switch__track {
+  background-color: var(--renderer-accent-color, #00aa00);
+  box-shadow:
+    inset 2px 2px 0 rgb(0 0 0 / 30%),
+    inset -2px -2px 0 rgb(255 255 255 / 18%);
+}
+
+.renderer-switch__input:checked + .renderer-switch__track .renderer-switch__thumb {
+  transform: translateX(20px);
+}
+
+.renderer-switch:hover .renderer-switch__input:not(:disabled) + .renderer-switch__track {
+  border-color: var(--font-color-primary, #ffffff);
+}
+
+.renderer-switch__input:focus-visible + .renderer-switch__track {
+  outline: 2px solid var(--font-color-primary, #ffffff);
+  outline-offset: 2px;
+}
+
+.renderer-switch__input:disabled + .renderer-switch__track {
+  opacity: 0.4;
+}
+
+.renderer-switch__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .renderer-switch__track,
+  .renderer-switch__thumb {
+    transition: none;
+  }
+}

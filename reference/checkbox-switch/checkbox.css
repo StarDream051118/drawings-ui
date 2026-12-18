@@ -1,0 +1,66 @@
+/*
+ * DrawingsUI 参考样式 · 复选框
+ *
+ * 来源：Drawings 站点 src/features/renderer/styles/renderer.scss 中的 .renderer-check。
+ * 当前用于：自动旋转 / 显示实体 / 显示标尺 / 入场动画，以及 litematic 子区域显示、实体勾选。
+ *
+ * 说明：
+ * - 类名沿用站点实现，后续迁入 UI 库时按 Dw 组件命名迁移；
+ * - 变量保留站点 token 名并附带当前值的 fallback，可单独打开 preview.html 查看；
+ * - 选中态是绿色填充的方形复选框，不是对勾符号；
+ * - 站点通过全局 border-box 计算尺寸，这里给组件元素补上 box-sizing，保证独立使用时尺寸一致。
+ */
+
+.renderer-check {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--gap-small, 4px);
+  min-width: 0;
+  color: var(--font-color-primary, #ffffff);
+  font-size: var(--font-size-xsmall, 12px);
+  cursor: pointer;
+  user-select: none;
+}
+
+.renderer-check > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.renderer-check input[type='checkbox'] {
+  position: relative;
+  flex: none;
+  box-sizing: border-box;
+  width: 14px;
+  height: 14px;
+  margin: 0;
+  border: 2px solid #000;
+  border-radius: 0;
+  background-color: var(--background-color-secondary, #1f1f1f);
+  box-shadow: inset 2px 2px 0 rgb(255 255 255 / 18%);
+  cursor: pointer;
+  appearance: none;
+}
+
+.renderer-check input[type='checkbox']:checked::after {
+  position: absolute;
+  inset: 1px;
+  background-color: var(--renderer-accent-color, #00aa00);
+  box-shadow:
+    inset 2px 2px 0 rgb(255 255 255 / 45%),
+    inset -2px -2px 0 rgb(0 0 0 / 35%);
+  content: '';
+}
+
+.renderer-check input[type='checkbox']:focus-visible {
+  outline: 2px solid var(--font-color-primary, #ffffff);
+  outline-offset: 2px;
+}
+
+.renderer-check input[type='checkbox']:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
