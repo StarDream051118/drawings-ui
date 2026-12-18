@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="dark" />
+    <title>DrawingsUI 参考样式：滑动条</title>
+    <link rel="stylesheet" href="./slider.css" />
+    <style>
+      @font-face {
+        font-family: 'mc-font';
+        src: url('../../packages/components/src/fonts/mc_font.woff2') format('woff2');
+        font-display: swap;
+      }
+
+      :root {
+        color-scheme: dark;
+
+        /* 下面这些是参考样式当前依赖的站点 token 值 */
+        --font-color-primary: #ffffff;
+        --font-color-secondary: #bdbdbd;
+        --background-color-secondary: #1f1f1f;
+        --background-color-quaternary: #787878;
+        --renderer-range-thumb-width: 14px;
+        --renderer-range-tick-height: 4px;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        padding: 40px;
+        background: #2b2b2b;
+        color: #ffffff;
+        font-family: 'mc-font', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      }
+
+      main {
+        max-width: 760px;
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: 24px;
+      }
+
+      h2 {
+        margin: 0 0 16px;
+        color: var(--font-color-secondary);
+        font-size: 14px;
+        font-weight: normal;
+        letter-spacing: 0.06em;
+      }
+
+      section {
+        margin-top: 28px;
+        padding: 20px;
+        border: 2px solid #404040;
+        background: #242424;
+      }
+
+      .preview-subtitle {
+        margin: 0;
+        color: var(--font-color-secondary);
+        font-size: 12px;
+        line-height: 1.6;
+      }
+
+      .preview-slider {
+        max-width: 420px;
+      }
+
+      .preview-slider + .preview-slider {
+        margin-top: 22px;
+      }
+
+      .preview-slider__label {
+        margin: 0 0 8px;
+        color: var(--font-color-secondary);
+        font-size: 12px;
+      }
+
+      .preview-hint {
+        margin: 28px 0 0;
+        color: var(--font-color-secondary);
+        font-size: 12px;
+        line-height: 1.6;
+      }
+
+      code {
+        color: var(--font-color-primary);
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>DrawingsUI 参考样式</h1>
+      <p class="preview-subtitle">
+        滑动条，来自 Drawings 站点渲染器侧栏的分层显示，源文件见 slider.css
+      </p>
+
+      <section>
+        <h2>滑动条 Slider</h2>
+        <div class="preview-slider">
+          <p class="preview-slider__label">3 层示例（2 个刻度间隔）</p>
+          <input
+            class="renderer-range renderer-range--ticks"
+            type="range"
+            min="0"
+            max="2"
+            step="1"
+            value="1"
+            style="--renderer-range-steps: 2"
+            aria-label="3 层示例"
+          />
+        </div>
+        <div class="preview-slider">
+          <p class="preview-slider__label">5 层示例（4 个刻度间隔）</p>
+          <input
+            class="renderer-range renderer-range--ticks"
+            type="range"
+            min="0"
+            max="4"
+            step="1"
+            value="2"
+            style="--renderer-range-steps: 4"
+            aria-label="5 层示例"
+          />
+        </div>
+        <div class="preview-slider">
+          <p class="preview-slider__label">禁用（1 层，无刻度）</p>
+          <input
+            class="renderer-range"
+            type="range"
+            min="0"
+            max="0"
+            step="1"
+            value="0"
+            disabled
+            aria-label="禁用示例"
+          />
+        </div>
+      </section>
+
+      <p class="preview-hint">
+        提示：拖动或用方向键调整，鼠标悬停滑块查看白色描边。
+        断点刻度通过 <code>--renderer-range-steps</code> 控制，值等于可选层数减一。
+      </p>
+    </main>
+  </body>
+</html>

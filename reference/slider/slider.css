@@ -1,0 +1,91 @@
+/*
+ * DrawingsUI 参考样式 · 滑动条
+ *
+ * 来源：Drawings 站点 src/features/renderer/styles/renderer.scss 中的 .renderer-range。
+ * 当前用于：结构分层显示滑块。
+ *
+ * 特性：
+ * - 12px 高深色凹槽轨道 + 灰色渐变滑块；
+ * - WebKit 滑块 14×22px，Firefox 滑块 10×18px；
+ * - 鼠标悬停时滑块描边变白（与 DrawingsUI Button 的 hover 描边一致）；
+ * - 加上 .renderer-range--ticks 后，会在滑槽内绘制断点刻度；
+ * - 断点数量由实例上的 --renderer-range-steps 决定，值等于可选层数减一。
+ *
+ * 说明：
+ * - 类名沿用站点实现，后续迁入 UI 库时按 Dw 组件命名迁移；
+ * - 变量保留站点 token 名并附带当前值 fallback，可单独打开 preview.html 查看；
+ * - 1 层时轨道应禁用，并且不要加 .renderer-range--ticks（站点对应的实现是 max = 0）。
+ */
+
+.renderer-range {
+  box-sizing: border-box;
+  width: 100%;
+  height: 12px;
+  margin: 0;
+  border: 2px solid #000;
+  border-radius: 0;
+  background-color: var(--background-color-secondary, #1f1f1f);
+  box-shadow: inset 0 0 0 1px var(--background-color-quaternary, #787878);
+  cursor: pointer;
+  appearance: none;
+}
+
+.renderer-range::-webkit-slider-thumb {
+  box-sizing: border-box;
+  width: var(--renderer-range-thumb-width, 14px);
+  height: 22px;
+  border: 2px solid #000;
+  border-radius: 0;
+  background: linear-gradient(180deg, #9a9a9a 0%, #6f6f6f 100%);
+  box-shadow:
+    inset 2px 2px 0 rgb(255 255 255 / 40%),
+    inset -2px -2px 0 rgb(0 0 0 / 35%);
+  cursor: pointer;
+  appearance: none;
+}
+
+.renderer-range::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 10px;
+  height: 18px;
+  border: 2px solid #000;
+  border-radius: 0;
+  background: linear-gradient(180deg, #9a9a9a 0%, #6f6f6f 100%);
+  box-shadow:
+    inset 2px 2px 0 rgb(255 255 255 / 40%),
+    inset -2px -2px 0 rgb(0 0 0 / 35%);
+  cursor: pointer;
+}
+
+.renderer-range:not(:disabled):hover::-webkit-slider-thumb {
+  border-color: var(--font-color-primary, #ffffff);
+}
+
+.renderer-range:not(:disabled):hover::-moz-range-thumb {
+  border-color: var(--font-color-primary, #ffffff);
+}
+
+.renderer-range:focus-visible {
+  outline: 2px solid var(--font-color-primary, #ffffff);
+  outline-offset: 2px;
+}
+
+.renderer-range:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+.renderer-range--ticks {
+  background-image: linear-gradient(
+    to right,
+    var(--background-color-quaternary, #787878) 0,
+    var(--background-color-quaternary, #787878) 1px,
+    transparent 1px
+  );
+  background-repeat: repeat-x;
+  background-position: calc(var(--renderer-range-thumb-width, 14px) / 2) center;
+  background-size: calc(
+      (100% - var(--renderer-range-thumb-width, 14px)) / var(--renderer-range-steps, 2)
+    )
+    var(--renderer-range-tick-height, 4px);
+}
