@@ -13,6 +13,9 @@ import ButtonIconColor from './demos/ButtonIconColor.vue'
 import ButtonBgColor from './demos/ButtonBgColor.vue'
 import ButtonBgColorChange from './demos/ButtonBgColorChange.vue'
 import ButtonSound from './demos/ButtonSound.vue'
+import CheckboxBasic from './demos/CheckboxBasic.vue'
+import CheckboxDisabled from './demos/CheckboxDisabled.vue'
+import CheckboxGroup from './demos/CheckboxGroup.vue'
 import InputBasic from './demos/InputBasic.vue'
 import TooltipBasic from './demos/TooltipBasic.vue'
 import TabsBasic from './demos/TabsBasic.vue'
@@ -45,6 +48,9 @@ export default {
     app.component('button-demos-bg-color', ButtonBgColor)
     app.component('button-demos-bg-color-change', ButtonBgColorChange)
     app.component('button-demos-sound', ButtonSound)
+    app.component('checkbox-demos-basic', CheckboxBasic)
+    app.component('checkbox-demos-disabled', CheckboxDisabled)
+    app.component('checkbox-demos-group', CheckboxGroup)
     app.component('input-demos-basic', InputBasic)
     app.component('tooltip-demos-basic', TooltipBasic)
     app.component('tabs-demos-basic', TabsBasic)

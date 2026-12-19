@@ -2,6 +2,8 @@
 import { ref, computed } from 'vue'
 import {
   DwButton,
+  DwCheckbox,
+  DwCheckboxGroup,
   DwInput,
   DwTooltip,
   DwTabs,
@@ -23,6 +25,9 @@ const largeTab = ref(0)
 const equalTab = ref(0)
 const fillTab = ref(0)
 const valueTab = ref('a')
+const checkboxA = ref(false)
+const checkboxB = ref(true)
+const checkboxGroup = ref<(string | number)[]>(['entity'])
 
 interface NewTabItem {
   value: string
@@ -286,6 +291,21 @@ function toggleCommands() {
         <DwTooltip content="世界名称" class="tooltip-input-wrap">
           <DwInput v-model="tooltipName" class="tooltip-input" />
         </DwTooltip>
+      </div>
+    </section>
+
+    <section>
+      <h2>Checkbox</h2>
+      <div class="row2">
+        <DwCheckbox v-model="checkboxA">自动旋转</DwCheckbox>
+        <DwCheckbox v-model="checkboxB">显示实体</DwCheckbox>
+        <DwCheckbox disabled>禁用</DwCheckbox>
+        <DwCheckbox :model-value="true" disabled>选中禁用</DwCheckbox>
+        <DwCheckboxGroup v-model="checkboxGroup">
+          <DwCheckbox value="rotate">自动旋转</DwCheckbox>
+          <DwCheckbox value="entity">显示实体</DwCheckbox>
+          <DwCheckbox value="ruler">显示标尺</DwCheckbox>
+        </DwCheckboxGroup>
       </div>
     </section>
   </div>

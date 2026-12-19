@@ -1,0 +1,8 @@
+@use '../styles/css-vars.scss';
+
+.dw-checkbox-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--dw-spacing-sm);
+  min-width: 0;
+}

@@ -137,6 +137,12 @@ Checkbox / CheckboxGroup / Switch / Slider 共用：
 | `--dw-control-disabled-opacity` | `0.4` | 禁用态透明度 |
 | `--dw-transition-fast` | `0.1s` | 开关过渡时长 |
 
+## Checkbox 复选框
+
+| 变量名 | 默认值 | 说明 |
+|--------|--------|------|
+| `--dw-checkbox-size` | `14px` | 复选框边长 |
+
 ## 使用示例
 
 ### 全局覆盖

@@ -1,4 +1,5 @@
 export { DwButton } from './button'
+export { DwCheckbox, DwCheckboxGroup } from './checkbox'
 export { DwInput } from './input'
 export { DwTabs, DwTabButton } from './tabs'
 export { DwTooltip } from './tooltip'
