@@ -5,6 +5,7 @@ import {
   DwCheckbox,
   DwCheckboxGroup,
   DwInput,
+  DwSwitch,
   DwTooltip,
   DwTabs,
   DwTabButton,
@@ -28,6 +29,8 @@ const valueTab = ref('a')
 const checkboxA = ref(false)
 const checkboxB = ref(true)
 const checkboxGroup = ref<(string | number)[]>(['entity'])
+const switchA = ref(false)
+const switchB = ref(true)
 
 interface NewTabItem {
   value: string
@@ -306,6 +309,16 @@ function toggleCommands() {
           <DwCheckbox value="entity">显示实体</DwCheckbox>
           <DwCheckbox value="ruler">显示标尺</DwCheckbox>
         </DwCheckboxGroup>
+      </div>
+    </section>
+
+    <section>
+      <h2>Switch</h2>
+      <div class="row2">
+        <DwSwitch v-model="switchA">逐层显示</DwSwitch>
+        <DwSwitch v-model="switchB">显示实体</DwSwitch>
+        <DwSwitch disabled>禁用</DwSwitch>
+        <DwSwitch :model-value="true" disabled>选中禁用</DwSwitch>
       </div>
     </section>
   </div>

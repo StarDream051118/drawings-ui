@@ -143,6 +143,15 @@ Checkbox / CheckboxGroup / Switch / Slider 共用：
 |--------|--------|------|
 | `--dw-checkbox-size` | `14px` | 复选框边长 |
 
+## Switch 开关
+
+| 变量名 | 默认值 | 说明 |
+|--------|--------|------|
+| `--dw-switch-width` | `40px` | 轨道宽度 |
+| `--dw-switch-height` | `20px` | 轨道高度 |
+| `--dw-switch-thumb-size` | `12px` | 滑块边长（同时决定右移距离） |
+| `--dw-switch-gap` | `10px` | 轨道与标签的间距 |
+
 ## 使用示例
 
 ### 全局覆盖

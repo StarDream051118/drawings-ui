@@ -1,0 +1,99 @@
+@use '../styles/css-vars.scss';
+
+.dw-switch {
+  position: relative;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--dw-switch-gap);
+  min-width: 0;
+  color: var(--dw-color-text);
+  font-size: var(--dw-font-size-sm);
+  cursor: pointer;
+  user-select: none;
+
+  &--disabled {
+    cursor: not-allowed;
+  }
+
+  &__input {
+    position: absolute;
+    box-sizing: border-box;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+
+    &:checked + .dw-switch__track {
+      background-color: var(--dw-color-bg-primary);
+      box-shadow:
+        inset 2px 2px 0 rgb(0 0 0 / 30%),
+        inset -2px -2px 0 rgb(255 255 255 / 18%);
+    }
+
+    &:checked + .dw-switch__track .dw-switch__thumb {
+      transform: translateX(calc(
+        var(--dw-switch-width) - var(--dw-switch-thumb-size) - var(--dw-control-border-width) * 2 - var(--dw-control-inset) * 2
+      ));
+    }
+
+    &:focus-visible + .dw-switch__track {
+      outline: 2px solid var(--dw-color-border-active);
+      outline-offset: 2px;
+    }
+
+    &:disabled + .dw-switch__track {
+      opacity: var(--dw-control-disabled-opacity);
+    }
+  }
+
+  &:hover &__input:not(:disabled) + .dw-switch__track {
+    border-color: var(--dw-color-border-active);
+  }
+
+  &__track {
+    position: relative;
+    flex: none;
+    box-sizing: border-box;
+    width: var(--dw-switch-width);
+    height: var(--dw-switch-height);
+    border: var(--dw-control-border-width) solid var(--dw-color-border);
+    border-radius: 0;
+    background-color: var(--dw-color-control-bg);
+    box-shadow:
+      inset 2px 2px 0 rgb(0 0 0 / 30%),
+      inset -2px -2px 0 rgb(255 255 255 / 7%);
+    transition: background-color var(--dw-transition-fast) ease;
+  }
+
+  &__thumb {
+    position: absolute;
+    top: var(--dw-control-inset);
+    left: var(--dw-control-inset);
+    box-sizing: border-box;
+    width: var(--dw-switch-thumb-size);
+    height: var(--dw-switch-thumb-size);
+    border: var(--dw-control-border-width) solid var(--dw-color-border);
+    border-radius: 0;
+    background: linear-gradient(180deg, var(--dw-color-control-thumb-from) 0%, var(--dw-color-control-thumb-to) 100%);
+    box-shadow:
+      inset 2px 2px 0 rgb(255 255 255 / 40%),
+      inset -2px -2px 0 rgb(0 0 0 / 35%);
+    transition: transform var(--dw-transition-fast) ease;
+  }
+
+  &__label {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dw-switch__track,
+  .dw-switch__thumb {
+    transition: none;
+  }
+}
