@@ -84,4 +84,14 @@
                       , var(--dw-tooltip-border) 0 0 var(--dw-tooltip-inset) var(--dw-color-tooltip-bg)
                       , 0 var(--dw-tooltip-inset) 0 var(--dw-tooltip-inset) var(--dw-color-tooltip-bg)
                       , 0 var(--dw-tooltip-border) 0 var(--dw-tooltip-inset) var(--dw-color-tooltip-bg);
+
+  // 表单控件通用（Checkbox / Switch / Slider）
+  --dw-color-control-bg: #1f1f1f;
+  --dw-color-control-thumb-from: #9a9a9a;
+  --dw-color-control-thumb-to: #6f6f6f;
+  --dw-color-control-line: #787878;
+  --dw-control-border-width: 2px;
+  --dw-control-inset: 2px;
+  --dw-control-disabled-opacity: 0.4;
+  --dw-transition-fast: 0.1s;
 }

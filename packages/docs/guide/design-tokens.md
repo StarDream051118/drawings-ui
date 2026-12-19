@@ -122,6 +122,21 @@ import '@star-dream051118/drawings-ui/tokens.css'
 | `--dw-tooltip-gap` | `25px` | 与光标的间距 |
 | `--dw-tooltip-z-index` | `9999` | 层级 |
 
+## 表单控件通用
+
+Checkbox / CheckboxGroup / Switch / Slider 共用：
+
+| 变量名 | 默认值 | 说明 |
+|--------|--------|------|
+| `--dw-color-control-bg` | `#1f1f1f` | 复选框、开关轨道、滑动条轨道的底色 |
+| `--dw-color-control-thumb-from` | `#9a9a9a` | 滑块渐变上端 |
+| `--dw-color-control-thumb-to` | `#6f6f6f` | 滑块渐变下端 |
+| `--dw-color-control-line` | `#787878` | 滑动条轨道内描边与刻度颜色 |
+| `--dw-control-border-width` | `2px` | 表单控件描边宽度 |
+| `--dw-control-inset` | `2px` | 开关滑块与轨道的内边距 |
+| `--dw-control-disabled-opacity` | `0.4` | 禁用态透明度 |
+| `--dw-transition-fast` | `0.1s` | 开关过渡时长 |
+
 ## 使用示例
 
 ### 全局覆盖
