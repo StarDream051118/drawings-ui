@@ -152,6 +152,17 @@ Checkbox / CheckboxGroup / Switch / Slider 共用：
 | `--dw-switch-thumb-size` | `12px` | 滑块边长（同时决定右移距离） |
 | `--dw-switch-gap` | `10px` | 轨道与标签的间距 |
 
+## Slider 滑动条
+
+| 变量名 | 默认值 | 说明 |
+|--------|--------|------|
+| `--dw-slider-height` | `12px` | 轨道高度 |
+| `--dw-slider-thumb-width` | `14px` | WebKit 滑块宽度（也用于刻度对齐） |
+| `--dw-slider-thumb-height` | `22px` | WebKit 滑块高度 |
+| `--dw-slider-thumb-width-firefox` | `10px` | Firefox 滑块宽度 |
+| `--dw-slider-thumb-height-firefox` | `18px` | Firefox 滑块高度 |
+| `--dw-slider-tick-height` | `4px` | 刻度高度 |
+
 ## 使用示例
 
 ### 全局覆盖

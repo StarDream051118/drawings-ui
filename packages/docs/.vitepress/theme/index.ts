@@ -18,6 +18,9 @@ import CheckboxDisabled from './demos/CheckboxDisabled.vue'
 import CheckboxGroup from './demos/CheckboxGroup.vue'
 import SwitchBasic from './demos/SwitchBasic.vue'
 import SwitchDisabled from './demos/SwitchDisabled.vue'
+import SliderBasic from './demos/SliderBasic.vue'
+import SliderTicks from './demos/SliderTicks.vue'
+import SliderDisabled from './demos/SliderDisabled.vue'
 import InputBasic from './demos/InputBasic.vue'
 import TooltipBasic from './demos/TooltipBasic.vue'
 import TabsBasic from './demos/TabsBasic.vue'
@@ -55,6 +58,9 @@ export default {
     app.component('checkbox-demos-group', CheckboxGroup)
     app.component('switch-demos-basic', SwitchBasic)
     app.component('switch-demos-disabled', SwitchDisabled)
+    app.component('slider-demos-basic', SliderBasic)
+    app.component('slider-demos-ticks', SliderTicks)
+    app.component('slider-demos-disabled', SliderDisabled)
     app.component('input-demos-basic', InputBasic)
     app.component('tooltip-demos-basic', TooltipBasic)
     app.component('tabs-demos-basic', TabsBasic)

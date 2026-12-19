@@ -5,6 +5,7 @@ import {
   DwCheckbox,
   DwCheckboxGroup,
   DwInput,
+  DwSlider,
   DwSwitch,
   DwTooltip,
   DwTabs,
@@ -31,6 +32,10 @@ const checkboxB = ref(true)
 const checkboxGroup = ref<(string | number)[]>(['entity'])
 const switchA = ref(false)
 const switchB = ref(true)
+const sliderValue = ref(30)
+const sliderLayers = ref(1)
+const sliderFiveLayers = ref(2)
+const sliderDisabled = ref(0)
 
 interface NewTabItem {
   value: string
@@ -319,6 +324,16 @@ function toggleCommands() {
         <DwSwitch v-model="switchB">显示实体</DwSwitch>
         <DwSwitch disabled>禁用</DwSwitch>
         <DwSwitch :model-value="true" disabled>选中禁用</DwSwitch>
+      </div>
+    </section>
+
+    <section>
+      <h2>Slider</h2>
+      <div class="row2">
+        <DwSlider v-model="sliderValue" aria-label="基础滑动条" />
+        <DwSlider v-model="sliderLayers" :min="0" :max="2" :step="1" ticks aria-label="3 层示例" />
+        <DwSlider v-model="sliderFiveLayers" :min="0" :max="4" :step="1" ticks aria-label="5 层示例" />
+        <DwSlider v-model="sliderDisabled" :min="0" :max="0" :step="1" disabled aria-label="禁用示例" />
       </div>
     </section>
   </div>

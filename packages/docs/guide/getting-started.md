@@ -66,6 +66,7 @@ import '@star-dream051118/drawings-ui/tokens.css'
 | Input | `<DwInput>` |
 | Checkbox | `<DwCheckbox>` + `<DwCheckboxGroup>` |
 | Switch | `<DwSwitch>` |
+| Slider | `<DwSlider>` |
 | Tooltip | `<DwTooltip>` |
 | Tabs | `<DwTabs>` + `<DwTabButton>` |
 | TabStrip | `<DwTabStrip>` + `<DwTabStripGroup>` + `<DwTabStripButton>` + `<DwTabStripContent>` + `<DwTabStripFooter>` |

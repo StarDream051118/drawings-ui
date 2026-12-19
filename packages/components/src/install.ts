@@ -2,6 +2,7 @@ import type { App } from 'vue'
 import { DwButton } from './button'
 import { DwCheckbox, DwCheckboxGroup } from './checkbox'
 import { DwInput } from './input'
+import { DwSlider } from './slider'
 import { DwSwitch } from './switch'
 import { DwTabs, DwTabButton } from './tabs'
 import { DwTooltip } from './tooltip'
@@ -18,6 +19,7 @@ const components = [
   DwCheckbox,
   DwCheckboxGroup,
   DwInput,
+  DwSlider,
   DwSwitch,
   DwTabs,
   DwTabButton,

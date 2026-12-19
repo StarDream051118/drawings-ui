@@ -60,6 +60,7 @@ export default defineConfig({
           { text: 'Input 输入框', link: '/components/input' },
           { text: 'Checkbox 复选框', link: '/components/checkbox' },
           { text: 'Switch 开关', link: '/components/switch' },
+          { text: 'Slider 滑动条', link: '/components/slider' },
           { text: 'Tooltip 悬浮提示', link: '/components/tooltip' },
           { text: 'Tabs 标签栏', link: '/components/tabs' },
           { text: 'TabStrip 页签栏', link: '/components/tab-strip' },
